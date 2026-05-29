@@ -1,0 +1,111 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Play Game</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<div class="game-box">
+
+    <h1>Choose Your Move</h1>
+
+    <div class="score-board">
+
+    <div class="score-card">
+        <h2>Player</h2>
+        <p>{{ player_score }}</p>
+    </div>
+
+    <div class="score-card">
+        <h2>Computer</h2>
+        <p>{{ computer_score }}</p>
+    </div>
+
+</div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button type="submit" name="choice" value="rock">
+            🪨 Rock
+        </button>
+
+        <button type="submit" name="choice" value="paper">
+            📄 Paper
+        </button>
+
+        <button type="submit" name="choice" value="scissors">
+            ✂️ Scissors
+        </button>
+
+    </form>
+
+    <form method="POST">
+
+    {% csrf_token %}
+
+    <button type="submit"
+            name="reset"
+            class="reset-btn">
+
+        🔄 Reset Game
+
+    </button>
+
+</form>
+
+    {% if result %}
+
+    <div class="result-box">
+
+        <h2>You chose: {{ user }}</h2>
+
+        <h2>Computer chose: {{ computer }}</h2>
+
+        {% if result == "win" %}
+
+            <h1 class="win">
+
+                {% if user == "paper" and computer == "rock" %}
+                    📄 Paper Wraps 🪨 Rock!
+                {% elif user == "rock" and computer == "scissors" %}
+                    🪨 Rock Breaks ✂️ Scissors!
+                {% elif user == "scissors" and computer == "paper" %}
+                    ✂️ Scissors Cuts 📄 Paper!
+                {% endif %}
+
+                🎉 YOU WIN!
+
+            </h1>
+
+        {% elif result == "lose" %}
+
+            <h1 class="lose">
+                😢 YOU LOSE!
+            </h1>
+
+        {% else %}
+
+            <h1 class="draw">
+                🤝 MATCH DRAW!
+            </h1>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

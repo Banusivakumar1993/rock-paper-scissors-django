@@ -1,0 +1,336 @@
+body{
+    margin:0;
+    padding:20px;
+    font-family:Arial;
+    background:#111;
+    color:white;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    box-sizing:border-box;
+}
+/* WELCOME BOX */
+
+.welcome-box{
+    text-align:center;
+    background:#1b1b1b;
+
+    width:90%;
+    max-width:600px;
+
+    padding:40px 25px;
+
+    border-radius:20px;
+
+    box-shadow:0 0 25px rgba(255,215,0,0.4);
+}
+
+h1{
+    color:gold;
+    font-size:50px;
+}
+
+.tagline{
+    font-size:20px;
+    margin-bottom:30px;
+    color:#ddd;
+}
+
+/* BUTTONS */
+
+.btn,
+.btn-outline{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    text-decoration:none;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* START BUTTON */
+
+.btn{
+    background:gold;
+    color:black;
+    font-weight:bold;
+}
+
+/* RULES BUTTON */
+
+.btn-outline{
+    background:transparent;
+    border:2px solid gold;
+    color:white;
+}
+
+/* HOVER EFFECT */
+
+.btn:hover,
+.btn-outline:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 15px gold;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+}
+
+/* MODAL CONTENT */
+
+.modal-content{
+    background:white;
+    color:black;
+    width:350px;
+    margin:10% auto;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    animation:popup 0.4s ease;
+}
+
+/* CLOSE BUTTON */
+
+.close{
+    float:right;
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* POPUP ANIMATION */
+
+@keyframes popup{
+    from{
+        transform:scale(0.5);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* GAME PAGE */
+
+.game-box{
+    text-align:center;
+}
+
+.game-box button{
+    padding:15px 25px;
+    margin:15px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:gold;
+    transition:0.3s;
+}
+
+.game-box button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 15px gold;
+}
+
+/* RESULT BOX */
+
+.result-box{
+    margin-top:40px;
+}
+
+/* RESULT COLORS */
+
+.win{
+    color:lime;
+}
+
+.lose{
+    color:red;
+}
+
+.draw{
+    color:orange;
+}
+
+/* =========================
+   GAME PAGE
+========================= */
+
+.game-box{
+    text-align:center;
+}
+
+/* GAME BUTTONS */
+
+.game-box button{
+    padding:15px 25px;
+    margin:15px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:gold;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+/* BUTTON HOVER */
+
+.game-box button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 15px gold;
+}
+
+/* RESULT BOX */
+
+.result-box{
+    margin-top:40px;
+}
+
+
+/* WIN EFFECT */
+
+.win{
+    color:lime;
+    text-shadow:0 0 15px lime;
+}
+
+/* LOSE EFFECT */
+
+.lose{
+    color:red;
+    animation:shake 0.5s infinite;
+}
+
+/* DRAW EFFECT */
+
+.draw{
+    color:orange;
+    animation:blink 1s infinite;
+}
+
+/* SHAKE EFFECT */
+
+@keyframes shake{
+
+    0%{
+        transform:translateX(0);
+    }
+
+    25%{
+        transform:translateX(-5px);
+    }
+
+    50%{
+        transform:translateX(5px);
+    }
+
+    75%{
+        transform:translateX(-5px);
+    }
+
+    100%{
+        transform:translateX(0);
+    }
+}
+
+/* BLINK EFFECT */
+
+@keyframes blink{
+
+    50%{
+        opacity:0.3;
+    }
+}
+
+/* =========================
+   SCORE BOARD
+========================= */
+
+.score-board{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin:30px 0;
+}
+
+/* SCORE CARD */
+
+.score-card{
+    background:#1b1b1b;
+    padding:20px;
+    width:150px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(255,215,0,0.4);
+}
+
+.score-card h2{
+    color:gold;
+}
+
+.score-card p{
+    font-size:40px;
+    font-weight:bold;
+}
+
+/* RESET BUTTON */
+
+.reset-btn{
+    margin-top:25px;
+    background:red !important;
+    color:white;
+}
+
+.reset-btn:hover{
+    box-shadow:0 0 15px red;
+}
+
+/* RESPONSIVE GAME BOX */
+
+.game-box{
+    width:100%;
+    max-width:900px;
+    margin:auto;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width:768px){
+
+    h1{
+        font-size:32px;
+    }
+
+    .score-board{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .game-box button{
+        width:90%;
+        max-width:300px;
+    }
+
+    .welcome-box{
+        padding:30px 20px;
+    }
+
+    .modal-content{
+        width:85%;
+    }
+}
