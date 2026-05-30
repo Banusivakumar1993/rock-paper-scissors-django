@@ -17,4 +17,4 @@ def decide_winner(user, computer):
     ):
         return "win"
 
-    return "lose"
+    return "lose" 
